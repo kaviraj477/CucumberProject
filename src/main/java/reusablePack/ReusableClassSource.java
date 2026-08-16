@@ -109,19 +109,10 @@ public class ReusableClassSource {
 			
 		}
 		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
+		public void methodquit () {
+			driver.quit();
+		}
+			
 	
 	
 }

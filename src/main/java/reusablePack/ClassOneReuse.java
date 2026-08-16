@@ -23,8 +23,8 @@ public class ClassOneReuse {
 
 @Given("open the driver")
 public void open_the_driver() {
-	   objvar.methodDriver();
-	   objvar.methodWait();
+	   //objvar.methodDriver();
+	   //objvar.methodWait();
 	   js = (JavascriptExecutor)driver;
 }
 

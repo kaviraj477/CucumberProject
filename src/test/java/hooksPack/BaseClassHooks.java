@@ -56,12 +56,12 @@ public class BaseClassHooks {
 		}
 		
 		public String hooksProperties (String PS)  {
-			File F1 = new File (".\\src\\main\\resources\\Url.properties");
+			File F1 = new File (".\\src\\main\\resources\\Url.properties"); //it creates file object and points to a location ending with .properties
 			try {
-			FileInputStream F2 = new FileInputStream(F1);
-			Properties P1 = new Properties ();
-			P1.load(F2);
-			String S1 =(String) P1.get(PS);
+			FileInputStream F2 = new FileInputStream(F1); //previously pointed, now a connection is created via FileInputStream syntax 
+			Properties P1 = new Properties ();   //creates a property object
+			P1.load(F2); // the file accessed via F2 with the help of path located by F1 is now being loaded to a property object P1
+			String S1 =(String) P1.get(PS); // (String) mentions that the content inside is only string datatype so load it in S1
 			return S1;
 			
 			}
@@ -75,35 +75,26 @@ public class BaseClassHooks {
 		
 //		
 		public void writeProperties (String keyvalue, String valuepair, String message) {
-			File FW1 = new File (".\\src\\main\\resources\\Url.properties");
-			Properties writeProp = new Properties();
+			File FW1 = new File (".\\src\\main\\resources\\Url.properties"); //it creates file object and points to a location ending with .properties
+			Properties P2 = new Properties(); //creates a property object
 		
-	           try (FileInputStream FW2 = new FileInputStream(FW1)){
-	        	   writeProp.load(FW2);
+	           try (FileInputStream FW2 = new FileInputStream(FW1)){ //previously pointed, now a connection is created via FileInputStream syntax 
+	        	   P2.load(FW2);  // the file accessed via FW2 with the help of path located by FW1 is now being loaded to a property object P1
 	           }catch (IOException e) {
 	        	   e.printStackTrace();
-	           }
-                  writeProp.setProperty(keyvalue, valuepair);
+	           }                             
+                 P2.setProperty(keyvalue, valuepair); //this adds a new keyValue pair in property object P2
                   
-                  try (FileOutputStream FOS = new FileOutputStream(FW1)){
-                	  writeProp.store(FOS, message);
-                  }
+                  try (FileOutputStream FOS = new FileOutputStream(FW1)){ //this creates a writing tube or function to the location FW1
+                	  P2.store(FOS, message); //this adds inputs to the previously determined keyvalue pair titiles
+                  } // by adding inputStream it loads the already present value into P2 from FW2 first (rather than creating a new connection by overwriting), 
+                     // since P2 is already loaded with existing content via inputstream again writing it with outputstream don't overwrite 
 	           catch (IOException e) {
 	        	   e.printStackTrace();
 	           }
 	           
 		}
-//				FileOutputStream FO = new FileOutputStream (F1);
-//				Properties PR = new Properties ();
-//				PR.setProperty(keyvalue, valuepair);
-//				PR.save(FO, message);
-//				
-//				
-//			} catch (FileNotFoundException e) {
-//				
-//				e.printStackTrace();
-//			}
-//			
+
 		
 		
 		public void hooksFrom (DataTable data, String keys) {

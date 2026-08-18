@@ -17,33 +17,33 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 
 public class Implementingclass {
 	
-	public static WebDriver driver;
+	public static WebDriver ddriver;
 	public static WebDriverWait wait;
 	public static JavascriptExecutor js;
 	
-	POMclass objPOM = new POMclass(driver);
+	POMclass objPOM = new POMclass(ddriver);
 	
 	@Given("open the driver POM")
 	public void open_the_driver_pom() {
 		 WebDriverManager.chromedriver().setup();
-		 driver = new ChromeDriver();
-		    wait = new WebDriverWait(driver,10);
-		   js = (JavascriptExecutor)driver;
-		   objPOM = new POMclass(driver);
+		 ddriver = new ChromeDriver();
+		    wait = new WebDriverWait(ddriver,10);
+		   js = (JavascriptExecutor)ddriver;
+		   objPOM = new POMclass(ddriver);
 	}
 
 	@When("open the website POM {string}")
 	public void open_the_website_pom(String url) {
 	
-		driver.get(url);
-		   driver.manage().window().maximize();
+		ddriver.get(url);
+		   ddriver.manage().window().maximize();
 	}
 
 	@When("enter from value via one dimensional list POM")
 	public void enter_from_value_via_one_dimensional_list_pom(DataTable data) throws Exception {
 		List <String>list= data.asList();
 		// WebElement from = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("(//div[@class='srcDestWrapper___62e99d '])[1]")));
-		 js = (JavascriptExecutor)driver;
+		 js = (JavascriptExecutor)ddriver;
 			//js.executeScript("arguments[0].click;", from);
 		 js.executeScript("arguments[0].click();", objPOM.getFrom());
 		 

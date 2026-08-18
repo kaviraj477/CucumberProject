@@ -8,8 +8,8 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
     public class POMclass {
-    public POMclass (WebDriver driver) {
-	      PageFactory.initElements(driver, this);
+    public POMclass (WebDriver pdriver) {
+	      PageFactory.initElements(pdriver, this);
 	       }
 
    
@@ -18,7 +18,7 @@ import org.openqa.selenium.support.PageFactory;
 		return from;
 	}
      
-     @FindBy(xpath= "(//div[@class='srcDestWrapper___62e99d '])[1]")
+     @FindBy(xpath= "//div[@class='srcDestWrapper___e85828 '] ")
      private WebElement from;
 
      
@@ -74,19 +74,19 @@ import org.openqa.selenium.support.PageFactory;
 		 this.price = price;
 	 }
 
-	 @FindBy(xpath= "(//div[contains(@class,'srcDestWrapper___62e99d ')])[2]")
+	 @FindBy(xpath= "//div[contains(@class,'srcDestWrapper___e85828 ')]")
 	     private WebElement to;
 	     
 	 @FindBy(xpath= "//input[@id='destinput']")
 	     private WebElement to2;
 
-	 @FindBy(xpath= "//div[contains(@class,'dateInputWrapper___ebf03c dateHighlight___1ae069')]")
+	 @FindBy(xpath= "//div[contains(@class,'dateInputWrapper___26964e dateHighlight___2668d9')]")
      private WebElement date;
      
-     @FindBy(xpath= "//i[contains(@class,'icon icon-arrow arrow___8de3c7 right___98d21f ')]")
+     @FindBy(xpath= "//i[contains(@class,'icon icon-arrow arrow___19a681 right___65d0b5 ')]")
      private WebElement next;
      
-     @FindBy(xpath= "(//div[contains(@class,'date___f2c1d6 available___f1ce64  calendarDate')])[11]")
+     @FindBy(xpath= "(//div[contains(@class,'date___a7a4a7 available___210075  calendarDate')])[13]")
      private WebElement nextdate;
      
      @FindBy(xpath= "(//*[contains(text(),'Search buses')])[1]")

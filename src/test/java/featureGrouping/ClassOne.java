@@ -25,7 +25,7 @@ public class ClassOne {
 	public static JavascriptExecutor js;
 	
 	@Given("open the website in class1 {string}")
-	public void open_the_website_in_class1(String string) {
+	public void open_the_website_in_class1(String string) { // feature file website string value is passed as arguments here
 		 WebDriverManager.chromedriver().setup();
 		   WebDriver driver = new ChromeDriver();
 		    wait = new WebDriverWait(driver,10);
@@ -35,8 +35,8 @@ public class ClassOne {
 	}
 
 	@When("enter from value via one dimensional list in class1")
-	public void enter_from_value_via_one_dimensional_list_in_class1(DataTable class1) {
-List <String> pplfrom = class1.asList();
+	public void enter_from_value_via_one_dimensional_list_in_class1(DataTable class1) { // since we are providing multiple values we use DataTable to execute one at a time
+List <String> pplfrom = class1.asList(); // asList converts any array into list of elements
 		
 		WebElement from = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("(//div[@class='srcDestWrapper___454b3c '])[1]")));
 		   js.executeScript("arguments[0].click();",from);
@@ -50,8 +50,8 @@ List <String> pplfrom = class1.asList();
 	}
 
 	@When("enter To value sp via one dimensional map in class2")
-	public void enter_to_value_sp_via_one_dimensional_map_in_class2(DataTable class1) {
-     Map<String, String> pplMap = class1.asMap(String.class, String.class);
+	public void enter_to_value_sp_via_one_dimensional_map_in_class2(DataTable class1) { // mutiple values are passed as DataTable one by one
+     Map<String, String> pplMap = class1.asMap(String.class, String.class); // .class is a syntax and is added to datatype , as map converts it into map
 		
 		WebElement to = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("(//div[@class='srcDestWrapper___454b3c '])[1]")));
 		   js.executeScript("arguments[0].click();", to);
